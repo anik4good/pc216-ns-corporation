@@ -380,6 +380,26 @@ section { padding: 6.5rem 0; position: relative; }
 .vd-desc h2 { font-size: 1.15rem; letter-spacing: .12em; margin-bottom: 1rem; }
 .vd-desc p { color: var(--muted); white-space: pre-line; }
 
+/* ---------- FAQ page ---------- */
+.faq-page { padding-top: 4.5rem; }
+.faq-list { max-width: 860px; margin: 0 auto; }
+.faq-item { background: linear-gradient(180deg, #2f2f2f, #272727); border: 1px solid var(--line-soft); margin-bottom: .9rem; transition: .3s; }
+.faq-item[open] { border-color: rgba(224, 169, 56, .4); }
+.faq-item summary {
+  list-style: none; cursor: pointer; padding: 1.2rem 3rem 1.2rem 1.5rem;
+  position: relative; font-weight: 500; letter-spacing: .04em; color: var(--ivory); font-size: 1rem;
+}
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::after {
+  content: "+"; position: absolute; right: 1.4rem; top: 50%;
+  transform: translateY(-50%); color: var(--gold); font-size: 1.4rem; font-weight: 400;
+  transition: transform .3s; line-height: 1;
+}
+.faq-item[open] summary::after { transform: translateY(-50%) rotate(45deg); }
+.faq-item summary:hover { color: var(--gold-light); }
+.faq-item p { padding: 0 1.5rem 1.4rem; color: var(--muted); letter-spacing: .02em; }
+.faq-cta { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; margin-top: 2.6rem; }
+
 /* ---------- bank / payment information ---------- */
 .bank {
   background:

@@ -44,10 +44,10 @@ const SITE = {
   nav: {
     links: [
       { label: "Home", href: "#home" },
-      { label: "About Us", href: "#about" },
       { label: "Ready Stock", href: "#vehicles" },
-      { label: "How It Works", href: "#process" },
       { label: "Services", href: "#services" },
+      { label: "Payment Info", href: "#bank" },
+      { label: "FAQ", href: "faq.html" },
       { label: "Contact", href: "#contact" }
     ],
     cta: { label: "Get a Quote", href: "#contact" }
@@ -55,12 +55,10 @@ const SITE = {
 
   /* ---------- Hero ---------- */
   hero: {
-    overline: "Japan-Based Vehicle Exporter — Since 2007",
     title: "Japanese Vehicles.",
     titleGold: "Sourced & Shipped Worldwide.",
     sub: "Quality Japanese vehicles sourced directly from Japan for customers around the world. From vehicle selection to international shipping, N.S. CORPORATION handles the process from purchase to delivery.",
     primaryCta: { label: "Contact Us", href: "#contact" },
-    secondaryCta: { label: "WhatsApp Us", href: "https://wa.me/819084105655", whatsapp: true },
     slides: [
       { src: "assets/img/hero-1.jpg", alt: "Premium black coupe" },
       { src: "assets/img/hero-2.jpg", alt: "Black sports car in the dark" },
@@ -76,7 +74,6 @@ const SITE = {
 
   /* ---------- About ---------- */
   about: {
-    eyebrow: "About Us",
     title: "About N.S.",
     titleGold: "Corporation",
     paragraphs: [
@@ -84,7 +81,6 @@ const SITE = {
       'With experience in the automotive industry since <b>2007</b>, we provide customers with access to quality Japanese vehicles through our network of auctions and suppliers throughout Japan.',
       'From sourcing and purchasing to export documentation and international shipping, our goal is to provide a <b>transparent and reliable</b> vehicle buying experience for customers worldwide.'
     ],
-    signature: "— N.S. CORPORATION CO., LTD., Japan",
     panel: {
       emblem: "Established",
       years: 2007,
@@ -100,13 +96,12 @@ const SITE = {
 
   /* ---------- Vehicle stock ---------- */
   vehicles: {
-    eyebrow: "Ready Stock & Recently Sold",
     heading: "Find Your",
     headingGold: "Vehicle.",
     sub: "Search our stock by make, model and year — every vehicle listed with full details and a clear status.",
     filters: ["ALL", "AVAILABLE", "RESERVED", "SOLD"],
     bodyTypes: ["All", "Sedan", "Hatchback", "SUV", "Crossover", "Coupe", "Minivan / Van", "Pickup", "Wagon", "K.Car", "Truck", "Other"],
-    currency: { options: ["JPY", "USD"], jpyPerUsd: 150 },
+    currency: { options: ["JPY", "USD", "BDT", "CAD"], rates: { JPY: 1, USD: 150, BDT: 1.3, CAD: 110 } },
     priceLabel: "FOB Price",
     priceHidden: "Contact for Price",
     viewLabel: "View Details",
@@ -128,7 +123,6 @@ const SITE = {
 
   /* ---------- Process ---------- */
   process: {
-    eyebrow: "How It Works",
     heading: "From Purchase",
     headingGold: "to Delivery.",
     sub: "Six clear steps — one trusted partner from Japan to your country.",
@@ -160,7 +154,6 @@ const SITE = {
 
   /* ---------- Global Reach ---------- */
   global: {
-    eyebrow: "Global Reach",
     heading: "From Japan",
     headingGold: "to Your Country.",
     paragraph: "We source quality vehicles from across Japan and arrange export and shipping to customers worldwide. From vehicle purchase and documentation to port delivery and shipping, N.S. CORPORATION supports the entire process.",
@@ -182,7 +175,6 @@ const SITE = {
 
   /* ---------- Contact / Inquiry ---------- */
   contact: {
-    eyebrow: "Contact",
     heading: "Let's Find Your",
     headingGold: "Next Vehicle.",
     sub: "Tell us what you are looking for — we reply promptly with honest, clear guidance.",
@@ -200,7 +192,6 @@ const SITE = {
 
   /* ---------- Bank / Payment information ---------- */
   bank: {
-    eyebrow: "Payment Information",
     heading: "Bank / Payment",
     headingGold: "Information.",
     sub: "Use only the account details below for payments to N.S. CORPORATION CO., LTD.",
@@ -228,7 +219,28 @@ const SITE = {
       { label: "Ready Stock", href: "#vehicles" },
       { label: "Recently Sold", href: "#vehicles?status=SOLD" },
       { label: "Services", href: "#services" },
+      { label: "Payment Info", href: "#bank" },
+      { label: "FAQ", href: "faq.html" },
       { label: "Contact", href: "#contact" }
+    ]
+  },
+
+  /* ---------- FAQ page ---------- */
+  faq: {
+    heading: "Frequently Asked",
+    headingGold: "Questions.",
+    sub: "Everything customers usually ask before buying a vehicle from Japan. For anything else, message us on WhatsApp — we reply quickly.",
+    items: [
+      { q: "How do I buy a vehicle from N.S. CORPORATION?", a: "Choose a vehicle from our Ready Stock, or send us your requirements (make, model, year, budget) and we will source one from the Japanese auctions. Once the vehicle and final price are confirmed, you complete the payment and we begin the export process." },
+      { q: "How do I pay? Is a deposit required?", a: "Payments are made by bank telegraphic transfer (T/T) to our company account — the details are on our Payment Information page. Usually full payment is required before the vessel departs Japan; for some markets a deposit with balance before shipping can be arranged." },
+      { q: "Which currencies do you accept, and why do prices show in JPY?", a: "Our invoices are issued in Japanese Yen (JPY). The website can display approximate prices in USD, BDT and CAD for your convenience — but the exact amount you pay is always the JPY amount on your invoice, converted by your bank at that day's rate." },
+      { q: "Do you ship to my country?", a: "We ship worldwide from Japan's major ports, both RoRo and container. Popular destinations include Canada, UAE, Bangladesh, Kenya, Tanzania, UK, Australia and New Zealand. Tell us your destination port and we will quote the shipping." },
+      { q: "How long does shipping take?", a: "Vessel schedules vary by destination — typically 2 to 6 weeks after the vessel departs Japan. We book the earliest available vessel once payment and export documentation are complete, and keep you updated until arrival." },
+      { q: "What do FOB prices include?", a: "FOB (Free On Board) includes the vehicle itself, export preparation, port charges and export documentation in Japan. It does not include import duty, taxes or clearance charges in your country." },
+      { q: "What documents will I receive?", a: "You receive the Bill of Lading, commercial invoice, Japanese export certificate and — where required for your country — pre-shipment inspection certificates (such as JEVIC, JAAI or QISJ). We guide you on exactly what your customs needs." },
+      { q: "Can I inspect the vehicle before it ships?", a: "Yes. We provide detailed photos and can arrange an independent third-party inspection (JEVIC, EAA or your chosen inspector) before shipment on request." },
+      { q: "How do I know the vehicle condition is as described?", a: "Every auction-purchased vehicle comes with its original auction sheet, and the mileage and grade are verified. We describe vehicles honestly — if a car has flaws, we tell you before you pay." },
+      { q: "Can you find a vehicle that is not in your stock?", a: "Yes — sourcing from Japan's major auctions is our core service. Send us your target vehicle, budget and destination, and we will send you matching options with auction grades and prices, usually within 24-48 hours." }
     ]
   }
 };

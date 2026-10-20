@@ -11,7 +11,7 @@
   const $ = (sel) => document.querySelector(sel);
   const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   const PAGE = document.body.dataset.page || "home";
-  const prefix = PAGE === "vehicle" ? "index.html" : "";
+  const prefix = (PAGE === "vehicle" || PAGE === "faq") ? "index.html" : "";
 
   /* ---------- Helpers ---------- */
   function waLink(text) {
@@ -82,21 +82,6 @@
     arrow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>'
   };
 
-  /* ---------- Top bar ---------- */
-  function renderTopbar() {
-    const t = SITE.topbar, c = SITE.contactInfo;
-    $("#topbar").innerHTML = `<div class="container topbar-inner">
-      <span>&#9670; &nbsp;<b>${esc(t.left)}</b></span>
-      <span>
-        <a href="tel:${esc(c.phoneHref)}"><b>${esc(c.phone)}</b></a>
-        <span class="dot">&#9670;</span>
-        <a href="mailto:${esc(c.emailHref)}"><b>${esc(c.email)}</b></a>
-        <span class="dot">&#9670;</span>
-        <span class="tb-hours"><b>${esc(t.hours)}</b></span>
-      </span>
-    </div>`;
-  }
-
   /* ---------- Nav ---------- */
   function renderNav() {
     const links = SITE.nav.links.map((n) =>
@@ -112,7 +97,6 @@
     const h = SITE.hero;
     const stats = h.stats.map((s) =>
       `<div class="stat"><strong data-count="${s.num}">0</strong><sup>${esc(s.suffix)}</sup><span>${esc(s.label)}</span></div>`).join("");
-    const sec = h.secondaryCta;
     const slides = (h.slides || []).map((s, i) =>
       `<div class="hero-slide${i === 0 ? " active" : ""}" style="background-image:url('${esc(s.src)}')" role="img" aria-label="${esc(s.alt || "")}"></div>`).join("");
     const dots = (h.slides || []).map((s, i) =>
@@ -123,12 +107,10 @@
         <div class="hero-shade"></div>
       </div>
       <div class="container hero-inner">
-        <p class="eyebrow reveal"><span class="line"></span>${esc(h.overline)}<span class="line"></span></p>
         <h1 class="reveal">${esc(h.title)}<br><span class="gold-text">${esc(h.titleGold)}</span></h1>
         <p class="lead reveal">${esc(h.sub)}</p>
         <div class="hero-cta reveal">
           <a href="${esc(h.primaryCta.href)}" class="btn btn-gold">${esc(h.primaryCta.label)}</a>
-          <a href="${esc(sec.href)}" target="_blank" rel="noopener" class="btn btn-wa">${icons.whatsapp}<span>${esc(sec.label)}</span></a>
         </div>
         <div class="stats reveal">${stats}</div>
       </div>
@@ -158,10 +140,8 @@
     $("#about").innerHTML = `
       <div class="container who-grid">
         <div class="who-copy reveal">
-          <p class="eyebrow"><span class="line"></span>${esc(w.eyebrow)}</p>
           <h2>${esc(w.title)} <span class="gold-text">${esc(w.titleGold)}</span></h2>
           ${w.paragraphs.map((para) => `<p>${para}</p>`).join("")}
-          <p class="signature">${esc(w.signature)}</p>
         </div>
         <aside class="who-panel reveal">
           <div class="emblem"><span class="e-line"></span><span>${esc(p.emblem)}</span><span class="e-line"></span></div>
@@ -189,13 +169,19 @@
     return `<span class="v-badge st-${esc(status)}">${esc(status)}</span>`;
   }
 
-  function priceLabel(v, inUsd) {
+  const CUR_SYMBOL = { JPY: "¥", USD: "$", BDT: "BDT ", CAD: "C$" };
+  function currencySymbol(c) { return CUR_SYMBOL[c] || c; }
+
+  function convertAmount(amount, fromCur, toCur) {
+    const rates = SITE.vehicles.currency.rates;
+    return Math.round(amount * (rates[fromCur] || 1) / (rates[toCur] || 1));
+  }
+
+  function priceLabel(v, displayCur) {
     if (v.hidePrice || !v.fobPrice) return SITE.vehicles.priceHidden;
-    const amount = Number(v.fobPrice);
-    if (inUsd && v.currency !== "USD") {
-      return "FOB Price: $" + Math.round(amount / SITE.vehicles.currency.jpyPerUsd).toLocaleString("en-US");
-    }
-    return SITE.vehicles.priceLabel + ": " + (v.currency === "USD" ? "$" : "¥") + amount.toLocaleString("en-US");
+    const cur = displayCur || v.currency || "JPY";
+    const amount = convertAmount(Number(v.fobPrice), v.currency || "JPY", cur);
+    return SITE.vehicles.priceLabel + ": " + currencySymbol(cur) + amount.toLocaleString("en-US");
   }
 
   function vehicleCard(v) {
@@ -210,7 +196,7 @@
         </div>
         <div class="v-body">
           <h3>${esc(vehicleName(v))}${v.year ? ` <span class="v-year">${esc(v.year)}</span>` : ""}</h3>
-          <div class="v-price-row"><span class="v-price">${esc(priceLabel(v, stockState.currency === "USD"))}</span></div>
+          <div class="v-price-row"><span class="v-price">${esc(priceLabel(v, stockState.currency))}</span></div>
           ${strip.length ? `<div class="v-strip">${esc(strip.join("   |   "))}</div>` : ""}
           ${chips.length ? `<div class="v-chips">${chips.map((c) => `<span>${esc(c)}</span>`).join("")}</div>` : ""}
           <div class="v-foot">
@@ -226,7 +212,6 @@
     $("#vehicles").innerHTML = `
       <div class="container">
         <div class="sec-head reveal">
-          <p class="eyebrow"><span class="line"></span>${esc(s.eyebrow)}<span class="line"></span></p>
           <h2>${esc(s.heading)} <span class="gold-text">${esc(s.headingGold)}</span></h2>
           <p class="sub">${esc(s.sub)}</p>
         </div>
@@ -241,7 +226,7 @@
         </div>
         <div class="v-cur reveal" id="vCurrency">
           <span class="v-cur-label">Price in</span>
-          ${s.currency.options.map((c) => `<button class="v-cur-btn${c === stockState.currency ? " active" : ""}" data-cur="${c}" type="button">${c === "JPY" ? "&#165; JPY" : "&#36; USD"}</button>`).join("")}
+          ${s.currency.options.map((c) => `<button class="v-cur-btn${c === stockState.currency ? " active" : ""}" data-cur="${c}" type="button">${esc(currencySymbol(c))} ${c}</button>`).join("")}
         </div>
         <div class="v-tabs reveal" id="vStatusTabs">
           ${s.filters.map((f) => `<button class="v-tab${f === stockState.filter ? " active" : ""}" data-filter="${f}" type="button">${f}</button>`).join("")}
@@ -373,7 +358,6 @@
     $("#process").innerHTML = `
       <div class="container">
         <div class="sec-head reveal">
-          <p class="eyebrow"><span class="line"></span>${esc(pr.eyebrow)}<span class="line"></span></p>
           <h2>${esc(pr.heading)} <span class="gold-text">${esc(pr.headingGold)}</span></h2>
           <p class="sub">${esc(pr.sub)}</p>
         </div>
@@ -395,7 +379,6 @@
     $("#services").innerHTML = `
       <div class="container">
         <div class="sec-head reveal">
-          <p class="eyebrow"><span class="line"></span>${esc(s.eyebrow)}<span class="line"></span></p>
           <h2>${esc(s.heading)} <span class="gold-text">${esc(s.headingGold)}</span></h2>
           <p class="sub">${esc(s.sub)}</p>
         </div>
@@ -418,7 +401,6 @@
     $("#global").innerHTML = `
       <div class="container global-grid">
         <div class="global-copy reveal">
-          <p class="eyebrow"><span class="line"></span>${esc(g.eyebrow)}</p>
           <h2>${esc(g.heading)} <span class="gold-text">${esc(g.headingGold)}</span></h2>
           <p>${esc(g.paragraph)}</p>
           <div class="chips">${g.chips.map((c) => `<span class="chip">${esc(c)}</span>`).join("")}</div>
@@ -444,7 +426,6 @@
     $("#contact").innerHTML = `
       <div class="container">
         <div class="sec-head reveal">
-          <p class="eyebrow"><span class="line"></span>${esc(c.eyebrow)}<span class="line"></span></p>
           <h2>${esc(c.heading)} <span class="gold-text">${esc(c.headingGold)}</span></h2>
           <p class="sub">${esc(c.sub)}</p>
         </div>
@@ -515,7 +496,6 @@
     $("#bank").innerHTML = `
       <div class="container">
         <div class="sec-head reveal">
-          <p class="eyebrow"><span class="line"></span>${esc(b.eyebrow)}<span class="line"></span></p>
           <h2>${esc(b.heading)} <span class="gold-text">${esc(b.headingGold)}</span></h2>
           <p class="sub">${esc(b.sub)}</p>
         </div>
@@ -635,8 +615,8 @@
           </div>
         </div>`;
 
-    const approxUsd = (!v.hidePrice && v.fobPrice && v.currency !== "USD")
-      ? `<small class="vd-approx">&asymp; $${Math.round(Number(v.fobPrice) / SITE.vehicles.currency.jpyPerUsd).toLocaleString("en-US")} USD (rate: ${SITE.vehicles.currency.jpyPerUsd} JPY/USD)</small>`
+    const approxUsd = (!v.hidePrice && v.fobPrice && (v.currency || "JPY") === "JPY")
+      ? `<small class="vd-approx">&asymp; $${convertAmount(Number(v.fobPrice), "JPY", "USD").toLocaleString("en-US")} USD &middot; &asymp; BDT ${convertAmount(Number(v.fobPrice), "JPY", "BDT").toLocaleString("en-US")} &middot; &asymp; C$${convertAmount(Number(v.fobPrice), "JPY", "CAD").toLocaleString("en-US")} (approximate)</small>`
       : "";
 
     wrap.innerHTML = `
@@ -678,13 +658,37 @@
     }));
   }
 
+  /* ---------- FAQ page ---------- */
+  function renderFaq() {
+    const f = SITE.faq;
+    $("#faq").innerHTML = `
+      <div class="container">
+        <div class="sec-head reveal">
+          <h2>${esc(f.heading)} <span class="gold-text">${esc(f.headingGold)}</span></h2>
+          <p class="sub">${esc(f.sub)}</p>
+        </div>
+        <div class="faq-list reveal">
+          ${f.items.map((it) => `
+            <details class="faq-item">
+              <summary>${esc(it.q)}</summary>
+              <p>${esc(it.a)}</p>
+            </details>`).join("")}
+        </div>
+        <div class="faq-cta reveal">
+          <a class="btn btn-gold" href="${prefix}#contact">Contact Us</a>
+          <a class="btn btn-wa" target="_blank" rel="noopener" href="${esc(waLink())}">${icons.whatsapp}<span>WhatsApp Us</span></a>
+        </div>
+      </div>`;
+  }
+
   /* ---------- Render all ---------- */
   function render() {
-    renderTopbar();
     renderNav();
     renderWaFloat();
     if (PAGE === "vehicle") {
       renderVehicleDetail();
+    } else if (PAGE === "faq") {
+      renderFaq();
     } else {
       renderHero();
       renderAbout();
