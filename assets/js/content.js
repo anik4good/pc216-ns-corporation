@@ -28,8 +28,9 @@ const SITE = {
     address: "Chiba, Japan",
     hours: "Mon – Sat : 9:00 – 18:00 (JST)",
     socials: [
-      { icon: "facebook", label: "Facebook", href: "#" },
-      { icon: "instagram", label: "Instagram", href: "#" },
+      { icon: "instagram", label: "Instagram", href: "https://www.instagram.com/n.s.corporation_?hvrq=MnJrYXZrdG9nMmRs" },
+      { icon: "facebook", label: "Facebook", href: "https://www.facebook.com/share/1ErefXTSns/?mibextid=wwXIfr" },
+      { icon: "tiktok", label: "TikTok", href: "https://www.tiktok.com/@n.s.corporation?_r=1&_t=ZS-9BxufmOeQ0j" },
       { icon: "whatsapp", label: "WhatsApp", href: "https://wa.me/819084105655" }
     ]
   },
@@ -43,14 +44,96 @@ const SITE = {
   /* ---------- Navigation ---------- */
   nav: {
     links: [
-      { label: "Home", href: "#home" },
-      { label: "Ready Stock", href: "#vehicles" },
-      { label: "Services", href: "#services" },
-      { label: "Payment Info", href: "#bank" },
-      { label: "FAQ", href: "faq.html" },
-      { label: "Contact", href: "#contact" }
+      { label: "Home", href: "index.html", page: "home" },
+      { label: "Products", href: "products.html", page: "products" },
+      { label: "Services", href: "services.html", page: "services" },
+      { label: "Payment Info", href: "payment.html", page: "payment" },
+      { label: "FAQ", href: "faq.html", page: "faq" },
+      { label: "Contact", href: "contact.html", page: "contact" }
     ],
-    cta: { label: "Get a Quote", href: "#contact" }
+    cta: { label: "Get a Quote", href: "contact.html" }
+  },
+
+  /* ---------- Photo banners at the top of each inner page ----------
+     Placeholder photos (Unsplash) — replace with the company's own
+     photos by dropping files in assets/img/ and changing src.        */
+  pageHeros: {
+    products: {
+      eyebrow: "Products",
+      title: "Our Vehicle",
+      titleGold: "Stock.",
+      sub: "Quality Japanese vehicles ready for export — browse the stock, then see how we take it from purchase to delivery.",
+      slides: [
+        { src: "https://images.unsplash.com/photo-1617469767053-d3b523a0b982?w=1800&q=70", alt: "Japanese SUV parked outdoors" },
+        { src: "https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=1800&q=70", alt: "SUV in a snowy landscape" },
+        { src: "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=1800&q=70", alt: "Cars lined up in a garage" }
+      ]
+    },
+    services: {
+      eyebrow: "Services",
+      title: "What We",
+      titleGold: "Do.",
+      sub: "Auction sourcing, ready stock, export documentation and international shipping — handled by one team in Japan.",
+      slides: [
+        { src: "https://images.unsplash.com/photo-1578575437130-527eed3abbec?w=1800&q=70", alt: "Cargo ship at a port with cranes" },
+        { src: "https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?w=1800&q=70", alt: "Shipping containers at a port" },
+        { src: "https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?w=1800&q=70", alt: "Truck on the road" }
+      ]
+    },
+    payment: {
+      eyebrow: "Payment Info",
+      title: "Payment",
+      titleGold: "Information.",
+      sub: "Secure bank transfer (T/T) directly to our company account in Japan.",
+      slides: [
+        { src: "https://images.unsplash.com/photo-1521791136064-7986c2920216?w=1800&q=70", alt: "Business handshake" },
+        { src: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=1800&q=70", alt: "Businessman in a suit" }
+      ]
+    },
+    contact: {
+      eyebrow: "Contact",
+      title: "Get in",
+      titleGold: "Touch.",
+      sub: "Tell us what you are looking for — we reply quickly on WhatsApp and email.",
+      slides: [
+        { src: "https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=1800&q=70", alt: "Driver at the wheel" },
+        { src: "https://images.unsplash.com/photo-1485291571150-772bcfc10da5?w=1800&q=70", alt: "Dark car silhouette" }
+      ]
+    },
+    faq: {
+      eyebrow: "FAQ",
+      title: "Questions &",
+      titleGold: "Answers.",
+      sub: "Buying a vehicle from Japan, explained step by step.",
+      slides: [
+        { src: "https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?w=1800&q=70", alt: "Car on an open road" },
+        { src: "https://images.unsplash.com/photo-1494905998402-395d579af36f?w=1800&q=70", alt: "Car on a coastal road" }
+      ]
+    }
+  },
+
+  /* ---------- Background photos behind page sections (placeholders) ---------- */
+  backgrounds: {
+    about: "https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=1800&q=60",
+    global: "https://images.unsplash.com/photo-1578575437130-527eed3abbec?w=1800&q=60",
+    services: "https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?w=1800&q=60",
+    vehicles: "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=1800&q=60",
+    contact: "https://images.unsplash.com/photo-1542362567-b07e54358753?w=1800&q=60",
+    bank: "https://images.unsplash.com/photo-1513828583688-c52646db42da?w=1800&q=60",
+    faq: "https://images.unsplash.com/photo-1553440569-bcc63803a83d?w=1800&q=60"
+  },
+
+  /* ---------- Home: photo band with links to the other pages ---------- */
+  homeBand: {
+    title: "Ready to Find",
+    titleGold: "Your Next Vehicle?",
+    sub: "Browse our current stock, or tell us what you need and we will source it from the Japanese auctions.",
+    bg: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=2000&q=70",
+    ctas: [
+      { label: "View Products", href: "products.html", style: "gold" },
+      { label: "Our Services", href: "services.html", style: "ghost" },
+      { label: "Contact Us", href: "contact.html", style: "ghost" }
+    ]
   },
 
   /* ---------- Hero ---------- */
@@ -58,7 +141,7 @@ const SITE = {
     title: "Japanese Vehicles.",
     titleGold: "Sourced & Shipped Worldwide.",
     sub: "Quality Japanese vehicles sourced directly from Japan for customers around the world. From vehicle selection to international shipping, N.S. CORPORATION handles the process from purchase to delivery.",
-    primaryCta: { label: "Contact Us", href: "#contact" },
+    primaryCta: { label: "Contact Us", href: "contact.html" },
     slides: [
       { src: "assets/img/hero-1.jpg", alt: "Premium black coupe" },
       { src: "assets/img/hero-2.jpg", alt: "Black sports car in the dark" },
@@ -214,14 +297,14 @@ const SITE = {
     tagline: "Japan-based automotive company specializing in Japanese vehicle sourcing, domestic sales and international vehicle exports. Serving customers worldwide since 2007.",
     motto: "Japan Quality. Global Trust.",
     quickLinks: [
-      { label: "Home", href: "#home" },
-      { label: "About Us", href: "#about" },
-      { label: "Ready Stock", href: "#vehicles" },
-      { label: "Recently Sold", href: "#vehicles?status=SOLD" },
-      { label: "Services", href: "#services" },
-      { label: "Payment Info", href: "#bank" },
+      { label: "Home", href: "index.html" },
+      { label: "About Us", href: "index.html#about" },
+      { label: "Products", href: "products.html" },
+      { label: "Recently Sold", href: "products.html#vehicles?status=SOLD" },
+      { label: "Services", href: "services.html" },
+      { label: "Payment Info", href: "payment.html" },
       { label: "FAQ", href: "faq.html" },
-      { label: "Contact", href: "#contact" }
+      { label: "Contact", href: "contact.html" }
     ]
   },
 

@@ -52,7 +52,12 @@ Everything you add lives in two places — easy to back up by copying one folder
 ## Project structure
 
 ```
-index.html            homepage
+index.html            homepage (hero, about, global reach)
+products.html         vehicle stock + "From Purchase to Delivery"
+services.html         services
+payment.html          bank / payment information
+contact.html          contact details + inquiry form
+faq.html              FAQ
 vehicle.html          vehicle detail page
 assets/               site css/js/images (content lives in assets/js/content.js)
 admin/                vehicle manager (login + dashboard)

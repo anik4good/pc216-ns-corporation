@@ -11,7 +11,6 @@
   const $ = (sel) => document.querySelector(sel);
   const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   const PAGE = document.body.dataset.page || "home";
-  const prefix = (PAGE === "vehicle" || PAGE === "faq") ? "index.html" : "";
 
   /* ---------- Helpers ---------- */
   function waLink(text) {
@@ -76,6 +75,7 @@
     whatsapp: '<svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>',
     facebook: '<svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>',
     instagram: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>',
+    tiktok: '<svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5.8 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1.84-.1z"/></svg>',
     clock: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>',
     bank: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M3 10h18"/><path d="M5 10v11M9.5 10v11M14.5 10v11M19 10v11"/><path d="M12 3l9 5H3z"/><path d="M5 15h3M16 15h3"/></svg>',
     alert: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2z"/><path d="M12 10v4"/><path d="M12 17.5h.01"/></svg>',
@@ -84,12 +84,13 @@
 
   /* ---------- Nav ---------- */
   function renderNav() {
+    const current = PAGE === "vehicle" ? "products" : PAGE;
     const links = SITE.nav.links.map((n) =>
-      `<a href="${prefix}${n.href}" data-link>${esc(n.label)}</a>`).join("");
+      `<a href="${esc(n.href)}"${n.page === current ? ' class="active" aria-current="page"' : ""} data-link>${esc(n.label)}</a>`).join("");
     const brand = `${mono()}<span class="brand-text">${esc(SITE.brand.noun)}</span>`;
     $("#brand").innerHTML = brand;
     $("#links").innerHTML = links;
-    $("#navCta").innerHTML = `<a href="${prefix}${SITE.nav.cta.href}" class="btn btn-gold nav-cta">${esc(SITE.nav.cta.label)}</a>`;
+    $("#navCta").innerHTML = `<a href="${esc(SITE.nav.cta.href)}" class="btn btn-gold nav-cta">${esc(SITE.nav.cta.label)}</a>`;
   }
 
   /* ---------- Hero ---------- */
@@ -116,14 +117,15 @@
       </div>
       ${h.slides && h.slides.length > 1 ? `<div class="hero-dots">${dots}</div>` : ""}
       <div class="scroll-hint"></div>`;
-    initHeroSlider();
+    initSlider($("#home"));
   }
 
-  function initHeroSlider() {
-    const slides = document.querySelectorAll(".hero-slide");
+  function initSlider(root) {
+    if (!root) return;
+    const slides = root.querySelectorAll(".hero-slide");
     if (slides.length < 2) return;
     let idx = 0, timer = null;
-    const dots = document.querySelectorAll(".hero-dot");
+    const dots = root.querySelectorAll(".hero-dot");
     const show = (n) => {
       idx = (n + slides.length) % slides.length;
       slides.forEach((el, i) => el.classList.toggle("active", i === idx));
@@ -132,6 +134,49 @@
     const play = () => { clearInterval(timer); timer = setInterval(() => show(idx + 1), 6000); };
     dots.forEach((d) => d.addEventListener("click", () => { show(+d.dataset.i); play(); }));
     play();
+  }
+
+  /* ---------- Inner-page photo banner ---------- */
+  function renderPageHero(key) {
+    const el = $("#pageHero"), h = SITE.pageHeros && SITE.pageHeros[key];
+    if (!el || !h) return;
+    const slides = (h.slides || []).map((s, i) =>
+      `<div class="hero-slide${i === 0 ? " active" : ""}" style="background-image:url('${esc(s.src)}')" role="img" aria-label="${esc(s.alt || "")}"></div>`).join("");
+    const dots = (h.slides || []).map((s, i) =>
+      `<button class="hero-dot${i === 0 ? " active" : ""}" data-i="${i}" type="button" aria-label="Show slide ${i + 1}"></button>`).join("");
+    el.innerHTML = `
+      <div class="hero-bg">
+        <div class="hero-slides">${slides}</div>
+        <div class="hero-shade"></div>
+      </div>
+      <div class="container page-hero-inner">
+        <p class="crumbs reveal"><a href="index.html">Home</a><span>/</span>${esc(h.eyebrow)}</p>
+        <h1 class="reveal">${esc(h.title)} <span class="gold-text">${esc(h.titleGold)}</span></h1>
+        ${h.sub ? `<p class="lead reveal">${esc(h.sub)}</p>` : ""}
+      </div>
+      ${h.slides && h.slides.length > 1 ? `<div class="hero-dots">${dots}</div>` : ""}`;
+    initSlider(el);
+  }
+
+  // Photo behind a section (dark overlay keeps the text readable)
+  function applyBg(sel, key) {
+    const el = $(sel), src = SITE.backgrounds && SITE.backgrounds[key];
+    if (!el || !src) return;
+    el.classList.add("has-photo");
+    el.style.setProperty("--photo", `url('${src}')`);
+  }
+
+  /* ---------- Home: photo band with page links ---------- */
+  function renderHomeBand() {
+    const b = SITE.homeBand, el = $("#homeBand");
+    if (!el || !b) return;
+    el.style.setProperty("--photo", `url('${b.bg}')`);
+    el.innerHTML = `
+      <div class="container band-inner reveal">
+        <h2>${esc(b.title)} <span class="gold-text">${esc(b.titleGold)}</span></h2>
+        <p class="sub">${esc(b.sub)}</p>
+        <div class="band-ctas">${b.ctas.map((c) => `<a class="btn btn-${c.style === "gold" ? "gold" : "ghost"}" href="${esc(c.href)}">${esc(c.label)}</a>`).join("")}</div>
+      </div>`;
   }
 
   /* ---------- About ---------- */
@@ -329,6 +374,7 @@
     if (m && SITE.vehicles.filters.includes(m[1])) {
       stockState.filter = m[1];
       document.querySelectorAll("#vStatusTabs .v-tab").forEach((b) => b.classList.toggle("active", b.dataset.filter === m[1]));
+      requestAnimationFrame(() => $("#vehicles").scrollIntoView());
     }
   }
 
@@ -436,6 +482,7 @@
                 <h4>${esc(card.label)}</h4>${card.href ? `<a href="${esc(card.href)}" ${String(card.href).startsWith("http") ? 'target="_blank" rel="noopener"' : ""}>${esc(card.value)}</a>` : `<p>${esc(card.value)}</p>`}
               </div></div>`).join("")}
             <p class="wa-note">${icons.whatsapp} ${esc(c.form.waFallbackNote)} <a href="${esc(waLink())}" target="_blank" rel="noopener">Open WhatsApp</a></p>
+            <div class="c-social"><h4>Follow Us</h4><div class="foot-social">${socialLinks()}</div></div>
           </div>
           <form id="inquiryForm" class="reveal" novalidate>
             <div class="form-row">
@@ -513,6 +560,11 @@
       </div>`;
   }
 
+  function socialLinks() {
+    return SITE.contactInfo.socials.map((s) =>
+      `<a href="${esc(s.href)}" aria-label="${esc(s.label)}" title="${esc(s.label)}" target="_blank" rel="noopener">${icons[s.icon] || ""}</a>`).join("");
+  }
+
   /* ---------- Footer ---------- */
   function renderFooter() {
     const f = SITE.footer, c = SITE.contactInfo;
@@ -522,14 +574,12 @@
         <div>
           <div class="foot-brand">${mono()}<span class="brand-text">${esc(SITE.brand.noun)}</span></div>
           <p>${esc(f.tagline)}</p>
-          <div class="foot-social">
-            ${c.socials.map((s) => `<a href="${esc(s.href)}" aria-label="${esc(s.label)}" ${String(s.href).startsWith("http") ? 'target="_blank" rel="noopener"' : ""}>${icons[s.icon] || ""}</a>`).join("")}
-          </div>
+          <div class="foot-social">${socialLinks()}</div>
           <p class="foot-tag">${esc(f.motto)}</p>
         </div>
         <div>
           <h4>Quick Links</h4>
-          ${f.quickLinks.map((l) => `<a href="${prefix}${esc(l.href)}">${esc(l.label)}</a>`).join("")}
+          ${f.quickLinks.map((l) => `<a href="${esc(l.href)}">${esc(l.label)}</a>`).join("")}
         </div>
         <div>
           <h4>Contact</h4>
@@ -586,7 +636,7 @@
     if (!v) {
       wrap.innerHTML = `<div class="container"><div class="sec-head"><h2>Vehicle Not Found</h2>
         <p class="sub">This vehicle may have been removed from our stock list.</p>
-        <a class="btn btn-gold" href="index.html#vehicles">Browse All Vehicles</a></div></div>`;
+        <a class="btn btn-gold" href="products.html">Browse All Vehicles</a></div></div>`;
       return;
     }
 
@@ -605,12 +655,12 @@
           <p class="vd-sold-cta">Looking for a similar vehicle? Contact us.</p>
           <div class="vd-cta-row">
             <a class="btn btn-wa" target="_blank" rel="noopener" href="${esc(waLink("Hello N.S. CORPORATION, I saw Stock No. " + (v.stockNo || "") + " (" + vehicleFullName(v) + ") which is sold. Please find me a similar vehicle."))}">${icons.whatsapp}<span>WhatsApp Us</span></a>
-            <a class="btn btn-gold" href="index.html?stock=${encodeURIComponent(v.stockNo || "")}&vehicle=${encodeURIComponent(vehicleFullName(v))}#contact">Contact Us</a>
+            <a class="btn btn-gold" href="contact.html?stock=${encodeURIComponent(v.stockNo || "")}&vehicle=${encodeURIComponent(vehicleFullName(v))}#contact">Contact Us</a>
           </div>
         </div>` : `
         <div class="vd-ctas">
           <div class="vd-cta-row">
-            <a class="btn btn-gold" href="index.html?stock=${encodeURIComponent(v.stockNo || "")}&vehicle=${encodeURIComponent(vehicleFullName(v))}#contact">Inquire Now</a>
+            <a class="btn btn-gold" href="contact.html?stock=${encodeURIComponent(v.stockNo || "")}&vehicle=${encodeURIComponent(vehicleFullName(v))}#contact">Inquire Now</a>
             <a class="btn btn-wa" target="_blank" rel="noopener" href="${esc(waLink(waVehicleMessage(v)))}">${icons.whatsapp}<span>WhatsApp Us</span></a>
           </div>
         </div>`;
@@ -621,7 +671,7 @@
 
     wrap.innerHTML = `
       <div class="container">
-        <a class="vd-back" href="index.html#vehicles">&larr; Back to All Vehicles</a>
+        <a class="vd-back" href="products.html">&larr; Back to All Vehicles</a>
         <div class="vd-grid">
           <div class="vd-gallery reveal">
             <div class="vd-main"><img id="vdMainImg" src="${esc(photos[0])}" alt="${esc(vehicleFullName(v))}"></div>
@@ -675,7 +725,7 @@
             </details>`).join("")}
         </div>
         <div class="faq-cta reveal">
-          <a class="btn btn-gold" href="${prefix}#contact">Contact Us</a>
+          <a class="btn btn-gold" href="contact.html">Contact Us</a>
           <a class="btn btn-wa" target="_blank" rel="noopener" href="${esc(waLink())}">${icons.whatsapp}<span>WhatsApp Us</span></a>
         </div>
       </div>`;
@@ -685,20 +735,33 @@
   function render() {
     renderNav();
     renderWaFloat();
+    renderPageHero(PAGE);
     if (PAGE === "vehicle") {
       renderVehicleDetail();
     } else if (PAGE === "faq") {
       renderFaq();
+      applyBg("#faq", "faq");
+    } else if (PAGE === "products") {
+      renderVehicles();
+      renderProcess();
+      applyBg("#vehicles", "vehicles");
+    } else if (PAGE === "services") {
+      renderServices();
+      applyBg("#services", "services");
+    } else if (PAGE === "payment") {
+      renderBank();
+      applyBg("#bank", "bank");
+    } else if (PAGE === "contact") {
+      renderContact();
+      initContactForm();
+      applyBg("#contact", "contact");
     } else {
       renderHero();
       renderAbout();
-      renderVehicles();
-      renderProcess();
-      renderServices();
       renderGlobal();
-      renderContact();
-      renderBank();
-      initContactForm();
+      renderHomeBand();
+      applyBg("#about", "about");
+      applyBg("#global", "global");
     }
     renderFooter();
     initInteractions();

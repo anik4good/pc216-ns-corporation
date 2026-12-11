@@ -119,6 +119,8 @@ section { padding: 6.5rem 0; position: relative; }
 .links a::after { content: ""; position: absolute; left: 0; bottom: 0; width: 0; height: 1px; background: var(--grad-gold); transition: width .3s; }
 .links a:hover { color: var(--gold-light); }
 .links a:hover::after { width: 100%; }
+.links a.active { color: var(--gold-light); }
+.links a.active::after { width: 100%; }
 .nav-cta { padding: .8rem 1.6rem; }
 
 .burger { display: none; background: none; border: none; cursor: pointer; width: 34px; height: 26px; position: relative; }
@@ -171,6 +173,55 @@ section { padding: 6.5rem 0; position: relative; }
 .scroll-hint { position: absolute; bottom: 1.6rem; left: 50%; transform: translateX(-50%); width: 1px; height: 56px; background: var(--line); overflow: hidden; }
 .scroll-hint::after { content: ""; position: absolute; top: -40%; left: 0; width: 1px; height: 40%; background: var(--gold); animation: scrollLine 2.2s ease infinite; }
 @keyframes scrollLine { to { top: 110%; } }
+
+/* ---------- inner-page photo banner ---------- */
+.page-hero { min-height: 46vh; display: flex; align-items: flex-end; padding: 7rem 0 4.2rem; overflow: hidden; }
+.page-hero .hero-shade {
+  background:
+    radial-gradient(900px 420px at 85% 0%, rgba(224, 169, 56, .14), transparent 60%),
+    linear-gradient(180deg, rgba(16, 14, 10, .72) 0%, rgba(16, 14, 10, .6) 55%, #242424 100%);
+}
+.page-hero-inner { position: relative; z-index: 2; }
+.page-hero h1 { font-size: clamp(2.1rem, 4.6vw, 3.4rem); letter-spacing: .05em; margin-bottom: 1rem; }
+.page-hero .lead { margin-bottom: 0; color: #e6e2d8; }
+.page-hero .hero-dots { bottom: 1.8rem; }
+.crumbs { font-size: .74rem; letter-spacing: .26em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.1rem; }
+.crumbs a { color: var(--muted); transition: .3s; }
+.crumbs a:hover { color: var(--gold-light); }
+.crumbs span { margin: 0 .7rem; color: var(--line); }
+
+/* ---------- photo behind a section (set from content.js backgrounds) ---------- */
+.has-photo { overflow: hidden; isolation: isolate; }
+.has-photo::before {
+  content: ""; position: absolute; inset: 0; z-index: -2;
+  background-image: var(--photo); background-size: cover; background-position: center;
+  opacity: .22; filter: grayscale(.35);
+  animation: photoDrift 30s ease-in-out infinite alternate;
+}
+.has-photo::after {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(180deg, rgba(36, 36, 36, .55) 0%, rgba(36, 36, 36, .25) 50%, rgba(36, 36, 36, .7) 100%);
+}
+@keyframes photoDrift { from { transform: scale(1); } to { transform: scale(1.08); } }
+
+/* ---------- home photo band (parallax) ---------- */
+.photo-band {
+  padding: 8.5rem 0; text-align: center;
+  background:
+    linear-gradient(180deg, rgba(20, 18, 14, .78), rgba(20, 18, 14, .6) 50%, rgba(20, 18, 14, .82)),
+    var(--photo) center / cover fixed;
+  border-top: 1px solid var(--line-soft);
+}
+.photo-band h2 { font-size: clamp(1.9rem, 3.6vw, 2.8rem); letter-spacing: .05em; margin-bottom: 1.2rem; }
+.photo-band .sub { max-width: 620px; margin: 0 auto 2.4rem; color: #e6e2d8; }
+.band-ctas { display: flex; justify-content: center; flex-wrap: wrap; gap: 1rem; }
+
+/* contact — social links */
+.c-social { margin-top: 2rem; }
+.c-social h4 { font-size: .8rem; letter-spacing: .26em; text-transform: uppercase; color: var(--muted); }
+.c-social .foot-social { margin-top: .9rem; }
+
+@media (prefers-reduced-motion: reduce) { .has-photo::before { animation: none; } }
 
 /* ---------- who we are / about ---------- */
 #about { background: radial-gradient(700px 400px at 100% 8%, rgba(224, 169, 56, .07), transparent 60%); }
@@ -521,6 +572,12 @@ footer { background: #1c1c1c; border-top: 1px solid var(--line-soft); padding: 4
   /* process flow — vertical with downward arrows */
   .flow { grid-template-columns: 1fr; gap: 2.2rem; }
   .flow-arrow { display: flex; right: auto; left: 50%; top: auto; bottom: -1.9rem; transform: translateX(-50%) rotate(90deg); }
+
+  /* page banner + photo band */
+  .page-hero { min-height: 34vh; padding: 5rem 0 3rem; }
+  .photo-band { padding: 5.5rem 0; background-attachment: scroll; }
+  .band-ctas { flex-direction: column; }
+  .band-ctas .btn { justify-content: center; }
 
   /* hero — full-width tap targets */
   .hero-cta { flex-direction: column; }

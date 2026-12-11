@@ -8,7 +8,7 @@ COPY package*.json ./
 RUN npm ci --omit=dev
 
 # App files
-COPY index.html vehicle.html faq.html ./
+COPY index.html products.html services.html payment.html contact.html faq.html vehicle.html ./
 COPY assets ./assets
 COPY admin ./admin
 COPY server ./server
