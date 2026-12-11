@@ -6,9 +6,12 @@ services:
       - "8084:8084"
     volumes:
       - ./data:/app/data
+    # Secrets live in .env next to this file (gitignored, never committed):
+    #   ADMIN_USER=admin
+    #   ADMIN_PASSWORD=<long random password>
+    #   SESSION_SECRET=<long random string>
     environment:
-      # CHANGE THESE BEFORE GOING LIVE
-      - ADMIN_USER=admin
-      - ADMIN_PASSWORD=change-this-password
-      - SESSION_SECRET=change-this-long-random-string
+      - ADMIN_USER=${ADMIN_USER:-admin}
+      - ADMIN_PASSWORD=${ADMIN_PASSWORD:?set ADMIN_PASSWORD in .env}
+      - SESSION_SECRET=${SESSION_SECRET:?set SESSION_SECRET in .env}
     restart: unless-stopped

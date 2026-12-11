@@ -33,7 +33,13 @@ Set environment variables before starting:
 - `ADMIN_PASSWORD` (default `ns-admin-2026`)
 - `SESSION_SECRET` (any long random string — set it so logins survive restarts)
 
-With Docker, edit the `environment:` block in `docker-compose.yml`.
+With Docker, put them in a `.env` file next to `docker-compose.yml` (it is gitignored; `docker compose` refuses to start without `ADMIN_PASSWORD` and `SESSION_SECRET`):
+
+```
+ADMIN_USER=admin
+ADMIN_PASSWORD=<long random password>
+SESSION_SECRET=<long random string>
+```
 
 ## Managing vehicles (no coding needed)
 
